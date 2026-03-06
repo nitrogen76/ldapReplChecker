@@ -116,7 +116,7 @@ def set_test_password(master_host):
 
     result = conn.search_s(BASE_DN, ldap.SCOPE_SUBTREE, FILTER, ["dn"])
     if not result:
-        raise RuntimeError("svc_test account not found")
+        raise RuntimeError("test account not found")
 
     dn = result[0][0]
 
