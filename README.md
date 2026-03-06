@@ -2,7 +2,9 @@
 
 A small operational utility that verifies password replication across LDAP/389-DS servers.
 
-The script forces a password change on a test account and then queries each LDAP server to confirm that the `pwdUpdateTime` attribute has replicated correctly. If all servers report the same timestamp, replication is considered healthy.
+I created this utility because we would sometimes have replication issues, and there was no good, easy way to catch the problem until we fixed it.
+
+The script forces a password change on a test account and then queries each LDAP server to confirm that a specific attribute has replicated correctly. If all servers report the same timestamp, replication is considered healthy.
 
 This tool is intended for quick operational checks of directory replication consistency.
 
@@ -13,11 +15,11 @@ This tool is intended for quick operational checks of directory replication cons
 1. Resolve LDAP servers via DNS SRV records (`_ldap._tcp.<domain>`), or use a manually supplied list.
 2. Change the password of a designated test service account.
 3. Wait briefly to allow replication to occur.
-4. Query each LDAP server for the account’s `pwdUpdateTime`.
+4. Query each LDAP server for the account’s attribute.
 5. Compare timestamps across all servers.
 6. Report whether replication is consistent.
 
-If multiple timestamps are detected, replication mismatch is reported and the script exits with a non-zero status.
+If multiple different timestamps are detected, replication mismatch is reported and the script exits with a non-zero status.
 
 ---
 
@@ -30,7 +32,6 @@ Python modules:
 > dnspython
 
 Install with pip if needed:
-
 
 > pip install python-ldap dnspython
 
@@ -64,17 +65,17 @@ Example:
 
 ## `--prefix`
 
-Specify the domain used for SRV lookup.
+Specify the domain used for SRV lookup instead of using the hardcoded default.
 
 Example:
 
 
-> ./replcheck.py --prefix example.com
+> ./replcheck.py --prefix lab.example.com
 
 This resolves:
 
 
-_ldap._tcp.example.com
+_ldap._tcp.lab.example.com
 
 
 ---
@@ -105,19 +106,19 @@ This option is intentionally explicit so operators can clearly see when addition
 > ./replcheck.py --additional-servers
 
 
-Uses the internal list defined in the script:
+Uses the internal list of additional servers to whatever is discovered via SRV records defined in the script:
 
 
 > DEFAULT_ADDITIONAL_SERVERS
 
 
-### Mode 2 – Override defaults
+### Mode 2 – Override default list of additional servers
 
 
 > ./replcheck.py --additional-servers ldapA.example.com,ldapB.example.com
 
 
-Replaces the default list with the provided servers.
+Replaces the default list with the provided servers in addition to ones in SRV records..
 
 ### Important
 
