@@ -130,7 +130,7 @@ If the flag is omitted, only SRV-discovered hosts are checked.
 
 # Output Example
 
-`
+```
 Resolving SRV records for _ldap._tcp.example.com
 
 LDAP servers discovered via SRV (with additional servers):
@@ -147,18 +147,18 @@ Checking replication for 3 servers
 
 pwdUpdateTime: 20260306153145Z
 Replication looks good!
-`
+```
 
 ---
 
 # Replication Mismatch Example
 
-`
+```
 Replication mismatch detected:
 
 20260306153145Z: ldap1.example.com
 20260306153140Z: ldap2.example.com
-`
+```
 
 The script will exit with status code `1`.
 
